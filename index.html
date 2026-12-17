@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PHM Match">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f6fa">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADUUlEQVR42u3du3HbQBRAURjDxFW4BRegKqTQtShyK07VhQqRq3CqQIlnNKAgEYt9n3NTfYghDx92KRv49nJ/v+i/fv3840l4a/UUCA7BITgEh+AQHIJDcAgOwSHBITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAgOwSE4BIcEh+AQHIJDcAgOwSE4BIfgEBwSHIJDcAgOwSE4BIeyd0l63D+enra+9PfhYdZRPT9+3/rS3e9/cMwBsfVtJ0C5AmLr27JAuVRisfWDg4jsZLH1g/GJXKqyGErkyyxyEVnLyzj8tx0iY9Bv64LjWBlH/c4Rr2VYH5cmLG4/xQx9CWOeYtZWMr78KOe8uaONEB+CKQmOc8bGZx/rzDd0qOGx9pSx/xHPf7Xi+FjbytjzuLNepyA+rDkUG8essXH90ee+fSMMD5NDgXHMHRtbxxDhjTv9GEwOwSE4VAdHhAXH+yOJ8zHU3CMxOQSH4BAcgkNwCA7BITgOaeL/a71yJHH+FfjcIzE5BIfgUCkcEZYd748hwrJj+jGYHFqqXdlnGff3ek9HqMkRZ0MbpwjntTXgxwwK8kFLoDUHH9E+grMgVRIchkeo67eEmxydfbiyDx9prmIbdM3RzUfMC07GXZD28RH2UqShdysdfLhIrWxlDY9CYyPH5KjqI/6F8XOcVur5SHFXjTRrjko+stxvJdOCtIaPRLdssltRFRzZh0euO73lmxx5faS7B2DK00pGHxnvDpl1zZHLR0YZuRekWXwklZF+txLfR14ZtrIqjSPy8Eg9NopMjpg+ssuoc1qJ5qOAjFJrjjg+asiotiCN4KOMjIK7lbk+KsmwlVUzHLOGR7GxUXZynO+jnozKp5UzfZSUUXzNcY6PqjLqL0hH+ygso8VuZZyP2jJsZdUex4jhUX5sNJocx/roIKPXaeUoH01ktFtz3O6jj4yOC9JbfLSSYbciOI4YHt3GRt/J8VkfDWW0Pq3s99FTRvc1xx4fbWVYkH7go7MMOK75aC4DDsGR8+6QcCxuVw5HGh9kwOFWHnAIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEh7Qsr4CYBKYkVizlAAAAAElFTkSuQmCC">
+<title>PHM Match</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6fa;
+  --white: #ffffff;
+  --border: #e2e6f0;
+  --donor: #e05252;
+  --donor-light: #fff5f5;
+  --donor-mid: #fecaca;
+  --recipient: #3b82f6;
+  --recipient-light: #eff6ff;
+  --recipient-mid: #bfdbfe;
+  --result-good: #16a34a;
+  --result-good-bg: #f0fdf4;
+  --result-good-border: #86efac;
+  --result-warn: #d97706;
+  --result-warn-bg: #fffbeb;
+  --result-warn-border: #fcd34d;
+  --result-danger: #dc2626;
+  --result-danger-bg: #fef2f2;
+  --result-danger-border: #fca5a5;
+  --text: #1e2636;
+  --text-mid: #4b5675;
+  --text-light: #8a93ad;
+  --shadow: 0 2px 12px rgba(30,38,54,0.07);
+  --shadow-lg: 0 8px 32px rgba(30,38,54,0.11);
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  padding: 28px 16px 40px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.header-tag {
+  display: inline-block;
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(18px, 2.8vw, 26px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 10px 32px;
+  box-shadow: var(--shadow);
+}
+
+/* 3-column grid */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  gap: 14px;
+  max-width: 980px;
+  margin: 0 auto;
+  align-items: start;
+  grid-auto-rows: auto;
+}
+@media (max-width: 680px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+
+/* Cards */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card-head {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid var(--border);
+}
+.card-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.donor-card .card-dot { background: var(--donor); box-shadow: 0 0 0 3px var(--donor-mid); }
+.recipient-card .card-dot { background: var(--recipient); box-shadow: 0 0 0 3px var(--recipient-mid); }
+.card-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.donor-card .card-title { color: var(--donor); }
+.recipient-card .card-title { color: var(--recipient); }
+
+.card-body { padding: 12px 14px; display: flex; flex-direction: column; flex: 1; }
+
+/* Sex toggle */
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.field:last-child { margin-bottom: 0; }
+label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+.sex-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.sex-btn {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  color: var(--text-mid);
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 6px;
+  height: 36px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.donor-card .sex-btn.active { background: var(--donor-light); border-color: var(--donor); color: var(--donor); font-weight: 700; }
+.recipient-card .sex-btn.active { background: var(--recipient-light); border-color: var(--recipient); color: var(--recipient); font-weight: 700; }
+
+/* 2-col input row */
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+
+input[type=number] {
+  width: 100%;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 10px;
+  height: 36px;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.donor-card input:focus { border-color: var(--donor); box-shadow: 0 0 0 3px rgba(224,82,82,0.11); background: var(--white); }
+.recipient-card input:focus { border-color: var(--recipient); box-shadow: 0 0 0 3px rgba(59,130,246,0.11); background: var(--white); }
+input[type=number]::-webkit-inner-spin-button { opacity: 0.3; }
+
+/* PHM output strip */
+.phm-strip {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--donor-mid);
+  background: var(--donor-light);
+}
+.recipient-card .phm-strip { border-color: var(--recipient-mid); background: var(--recipient-light); }
+
+.phm-mini-rows { display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+.phm-mini-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-mid); }
+.phm-mini-row span:last-child { font-weight: 600; color: var(--text); }
+.phm-divider { height: 1px; background: var(--border); margin-bottom: 6px; }
+.phm-total { display: flex; justify-content: space-between; align-items: center; }
+.phm-total-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); }
+.phm-total-val { font-size: 18px; font-weight: 700; }
+.donor-card .phm-total-val { color: var(--donor); }
+.recipient-card .phm-total-val { color: var(--recipient); }
+
+/* Result card */
+.result-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.result-head {
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  padding: 10px 16px;
+}
+.result-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; transition: background 0.3s, box-shadow 0.3s; flex-shrink: 0; }
+.result-card.good .result-dot { background: var(--result-good); box-shadow: 0 0 0 3px #bbf7d0; }
+.result-card.warn .result-dot { background: var(--result-warn); box-shadow: 0 0 0 3px #fde68a; }
+.result-card.danger .result-dot { background: var(--result-danger); box-shadow: 0 0 0 3px #fecaca; }
+.result-head-title { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); }
+
+.result-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
+
+/* Empty */
+.result-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px 16px; color: var(--text-light); font-size: 12px; text-align: center; line-height: 1.6; }
+.result-empty .ico { font-size: 28px; opacity: 0.3; }
+
+/* Hidden */
+.result-content { display: none; flex-direction: column; gap: 10px; }
+
+/* Bar chart */
+.bars { display: flex; flex-direction: column; gap: 6px; }
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.bar-who { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; width: 46px; flex-shrink: 0; }
+.bar-who.dw { color: var(--donor); }
+.bar-who.rw { color: var(--recipient); }
+.bar-track { flex: 1; height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width 0.65s cubic-bezier(0.34,1.4,0.64,1); }
+.bar-fill.df { background: var(--donor); }
+.bar-fill.rf { background: var(--recipient); }
+.bar-num { font-size: 11px; font-weight: 600; color: var(--text-mid); width: 48px; text-align: right; flex-shrink: 0; }
+
+/* Small 2x2 metrics */
+.sm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sm-box { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; }
+.sm-lbl { font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 2px; }
+.sm-val { font-size: 13px; font-weight: 700; color: var(--text); }
+
+/* BIG RATIO */
+.big-box {
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  padding: 13px 14px 12px;
+  text-align: center;
+  transition: background 0.35s, border-color 0.35s;
+}
+.result-card.good .big-box { background: var(--result-good-bg); border-color: var(--result-good-border); }
+.result-card.warn .big-box { background: var(--result-warn-bg); border-color: var(--result-warn-border); }
+.result-card.danger .big-box { background: var(--result-danger-bg); border-color: var(--result-danger-border); }
+
+.big-lbl {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 2px;
+}
+.big-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--text);
+  transition: color 0.35s;
+}
+.result-card.good .big-num { color: var(--result-good); }
+.result-card.warn .big-num { color: var(--result-warn); }
+.result-card.danger .big-num { color: var(--result-danger); }
+
+.big-verdict {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 4px;
+  color: var(--text-mid);
+  transition: color 0.35s;
+}
+.result-card.good .big-verdict { color: var(--result-good); }
+.result-card.warn .big-verdict { color: var(--result-warn); }
+.result-card.danger .big-verdict { color: var(--result-danger); }
+
+.big-comment {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 7px;
+  line-height: 1.55;
+}
+
+footer {
+  max-width: 980px;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-light);
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+}
+
+@keyframes up { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+.card { animation: up 0.4s ease backwards; }
+.card:nth-child(2) { animation-delay: 0.07s; }
+.result-card { animation: up 0.4s ease 0.14s backwards; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">ISHLT · PHM Match Calculator</div>
+</header>
+
+<div class="main-grid">
+
+  <!-- ── DONOR ── -->
+  <div class="card donor-card">
+    <div class="card-head">
+      <div class="card-dot"></div>
+      <span class="card-title">Donor</span>
+    </div>
+    <div class="card-body">
+      <div class="field-row">
+        <div class="field" style="margin:0">
+          <label>Sex</label>
+          <div class="sex-toggle">
+            <button class="sex-btn" id="donor-M" onclick="setSex('donor','M')">Male</button>
+            <button class="sex-btn" id="donor-F" onclick="setSex('donor','F')">Female</button>
+          </div>
+        </div>
+        <div class="field" style="margin:0">
+          <label>Age (yr)</label>
+          <input type="number" id="donor-age" min="1" max="99" placeholder="" oninput="calculate()">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field" style="margin:0">
+          <label>Height (cm)</label>
+          <input type="number" id="donor-height" min="100" max="250" placeholder="" oninput="calculate()">
+        </div>
+        <div class="field" style="margin:0">
+          <label>Weight (kg)</label>
+          <input type="number" id="donor-weight" min="20" max="300" placeholder="" oninput="calculate()">
+        </div>
+      </div>
+      <div class="phm-strip">
+        <div class="phm-mini-rows">
+          <div class="phm-mini-row"><span>LV Mass</span><span id="donor-lv">—</span></div>
+          <div class="phm-mini-row"><span>RV Mass</span><span id="donor-rv">—</span></div>
+        </div>
+        <div class="phm-divider"></div>
+        <div class="phm-total">
+          <span class="phm-total-lbl">Total PHM</span>
+          <span class="phm-total-val" id="donor-total">— g</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RECIPIENT ── -->
+  <div class="card recipient-card">
+    <div class="card-head">
+      <div class="card-dot"></div>
+      <span class="card-title">Recipient</span>
+    </div>
+    <div class="card-body">
+      <div class="field-row">
+        <div class="field" style="margin:0">
+          <label>Sex</label>
+          <div class="sex-toggle">
+            <button class="sex-btn" id="recipient-M" onclick="setSex('recipient','M')">Male</button>
+            <button class="sex-btn" id="recipient-F" onclick="setSex('recipient','F')">Female</button>
+          </div>
+        </div>
+        <div class="field" style="margin:0">
+          <label>Age (yr)</label>
+          <input type="number" id="recipient-age" min="1" max="99" placeholder="" oninput="calculate()">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field" style="margin:0">
+          <label>Height (cm)</label>
+          <input type="number" id="recipient-height" min="100" max="250" placeholder="" oninput="calculate()">
+        </div>
+        <div class="field" style="margin:0">
+          <label>Weight (kg)</label>
+          <input type="number" id="recipient-weight" min="20" max="300" placeholder="" oninput="calculate()">
+        </div>
+      </div>
+      <div class="phm-strip">
+        <div class="phm-mini-rows">
+          <div class="phm-mini-row"><span>LV Mass</span><span id="recipient-lv">—</span></div>
+          <div class="phm-mini-row"><span>RV Mass</span><span id="recipient-rv">—</span></div>
+        </div>
+        <div class="phm-divider"></div>
+        <div class="phm-total">
+          <span class="phm-total-lbl">Total PHM</span>
+          <span class="phm-total-val" id="recipient-total">— g</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RESULT ── -->
+  <div class="result-card" id="result-card">
+    <div class="result-head">
+      <div class="result-dot" id="result-dot"></div>
+      <span class="result-head-title">Match Result</span>
+    </div>
+    <div class="result-body">
+
+      <div class="result-empty" id="result-empty">
+        <div class="ico">🫀</div>
+        기증자와 수혜자 정보를<br>입력하면 결과가 표시됩니다
+      </div>
+
+      <div class="result-content" id="result-content">
+        <div class="bars">
+          <div class="bar-row">
+            <span class="bar-who dw">Donor</span>
+            <div class="bar-track"><div class="bar-fill df" id="bar-d" style="width:0%"></div></div>
+            <span class="bar-num" id="bar-d-n">—</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-who rw">Recip.</span>
+            <div class="bar-track"><div class="bar-fill rf" id="bar-r" style="width:0%"></div></div>
+            <span class="bar-num" id="bar-r-n">—</span>
+          </div>
+        </div>
+
+        <div class="sm-grid">
+          <div class="sm-box"><div class="sm-lbl">Mismatch %</div><div class="sm-val" id="sm-mm">—</div></div>
+          <div class="sm-box"><div class="sm-lbl">Direction</div><div class="sm-val" id="sm-dir">—</div></div>
+        </div>
+
+        <div class="big-box" id="big-box">
+          <div class="big-lbl">D / R &nbsp;PHM Ratio</div>
+          <div class="big-num" id="big-num">—</div>
+          <div class="big-verdict" id="big-verdict">—</div>
+          <div class="big-comment" id="big-comment"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  LV = coef × (ht/100)^0.54 × wt^0.61 &nbsp;|&nbsp; RV = a × age^−0.32 × (ht/100)^1.135 × wt^0.315 &nbsp;(a: ♀ 10.59 / ♂ 11.25)<br>
+  Mismatch = [(Donor PHM − Recipient PHM) / Recipient PHM] × 100 &nbsp;·&nbsp; ISHLT Thoracic Organ Transplant Registry
+</footer>
+
+<script>
+const state = { donor: { sex: null }, recipient: { sex: null } };
+
+function setSex(who, sex) {
+  state[who].sex = sex;
+  ['M','F'].forEach(s => document.getElementById(`${who}-${s}`).classList.toggle('active', s === sex));
+  calculate();
+}
+
+function getVal(id) {
+  const v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) ? null : v;
+}
+
+function calcPHM(sex, age, ht, wt) {
+  if (!sex || age===null || ht===null || wt===null) return null;
+  const h = ht / 100;
+  const lv = (sex==='F' ? 6.82 : 8.25) * Math.pow(h, 0.54) * Math.pow(wt, 0.61);
+  const rv = (sex==='F' ? 10.59 : 11.25) * Math.pow(age, -0.32) * Math.pow(h, 1.135) * Math.pow(wt, 0.315);
+  return { lv, rv, total: lv + rv };
+}
+
+function verdict(r) {
+  if (r >= 0.86 && r <= 1.15) return { cls:'good', text:'Optimal Match ✓', comment:'최적 매칭 범위 (0.86–1.15). 이식 후 양호한 예후 기대.' };
+  if (r >= 0.70 && r < 0.86)  return { cls:'warn', text:'Acceptable — Undersized', comment:'경도 undersizing. 허용 가능 범위(≥ 0.70). 임상적 주의 요망.' };
+  if (r > 1.15 && r <= 1.30)  return { cls:'warn', text:'Acceptable — Oversized', comment:'경도 oversizing. 허용 가능 범위(≤ 1.30). 임상적 주의 요망.' };
+  if (r < 0.70)               return { cls:'danger', text:'High-Risk Undersizing ✕', comment:'Ratio < 0.70 — Primary graft failure 위험 증가. 신중한 임상 판단 필요.' };
+  return                             { cls:'danger', text:'Significant Oversizing ✕', comment:'Ratio > 1.30 — 심낭 공간 부족 가능성. 신중한 임상 판단 필요.' };
+}
+
+function f(n, d=2) { return n===null ? '—' : n.toFixed(d); }
+
+function calculate() {
+  const dPHM = calcPHM(state.donor.sex, getVal('donor-age'), getVal('donor-height'), getVal('donor-weight'));
+  const rPHM = calcPHM(state.recipient.sex, getVal('recipient-age'), getVal('recipient-height'), getVal('recipient-weight'));
+
+  document.getElementById('donor-lv').textContent    = dPHM ? f(dPHM.lv)+' g' : '—';
+  document.getElementById('donor-rv').textContent    = dPHM ? f(dPHM.rv)+' g' : '—';
+  document.getElementById('donor-total').textContent = dPHM ? f(dPHM.total)+' g' : '— g';
+
+  document.getElementById('recipient-lv').textContent    = rPHM ? f(rPHM.lv)+' g' : '—';
+  document.getElementById('recipient-rv').textContent    = rPHM ? f(rPHM.rv)+' g' : '—';
+  document.getElementById('recipient-total').textContent = rPHM ? f(rPHM.total)+' g' : '— g';
+
+  const card = document.getElementById('result-card');
+  const empty = document.getElementById('result-empty');
+  const content = document.getElementById('result-content');
+
+  if (!dPHM || !rPHM) {
+    empty.style.display = 'flex'; content.style.display = 'none';
+    card.className = 'result-card'; return;
+  }
+
+  const ratio = dPHM.total / rPHM.total;
+  const mm = (ratio - 1) * 100;
+  const v = verdict(ratio);
+
+  card.className = `result-card ${v.cls}`;
+  empty.style.display = 'none';
+  content.style.display = 'flex';
+
+  const mx = Math.max(dPHM.total, rPHM.total);
+  document.getElementById('bar-d').style.width   = (dPHM.total/mx*100)+'%';
+  document.getElementById('bar-r').style.width   = (rPHM.total/mx*100)+'%';
+  document.getElementById('bar-d-n').textContent = f(dPHM.total,1)+' g';
+  document.getElementById('bar-r-n').textContent = f(rPHM.total,1)+' g';
+
+  document.getElementById('sm-mm').textContent  = (mm>=0?'+':'')+f(mm,1)+'%';
+  document.getElementById('sm-dir').textContent = ratio>=1 ? '↑ Over' : '↓ Under';
+
+  document.getElementById('big-num').textContent     = ratio.toFixed(2);
+  document.getElementById('big-verdict').textContent = v.text;
+  document.getElementById('big-comment').textContent = v.comment;
+}
+</script>
+</body>
+</html>
